@@ -167,4 +167,23 @@ public class EntityTest {
         }
         emf.close();
     }
+
+    @Test
+    @DisplayName("Entity 삭제")
+    void test7() {
+        EntityTransaction et = em.getTransaction();
+        et.begin();
+
+        try {
+            Memo memo = em.find(Memo.class, 10L);
+            em.remove(memo);
+
+            et.commit();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            em.close();
+        }
+        emf.close();
+    }
 }
