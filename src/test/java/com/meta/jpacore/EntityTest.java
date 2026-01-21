@@ -140,4 +140,31 @@ public class EntityTest {
         }
         emf.close();
     }
+
+    @Test
+    @DisplayName("객체 동일성 보장 확인")
+    void test6() {
+        EntityTransaction et = em.getTransaction();
+        et.begin();
+
+        try {
+            Memo memo = new Memo();
+            memo.setId(11L);
+            memo.setUsername("김메타11");
+            memo.setContents("객체 동일성 보장");
+            em.persist(memo);
+
+            Memo memo9 = em.find(Memo.class, 9L);
+            Memo memo9_1 = em.find(Memo.class, 9L);
+            Memo memo10 = em.find(Memo.class, 10L);
+
+            System.out.println("memo9 == memo9_1 : " + (memo9 == memo9_1));
+            System.out.println("memo9 == memo10 : " + (memo9 == memo10));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            em.close();
+        }
+        emf.close();
+    }
 }
